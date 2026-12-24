@@ -1,0 +1,6 @@
+{
+  "name": "BazaarFlip Assistant",
+  "description": "Client-side Minecraft Hypixel SkyBlock Bazaar flipping assistant mod generator (Fabric 26.2+) and live official API flip ranker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

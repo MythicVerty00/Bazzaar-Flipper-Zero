@@ -1,0 +1,61 @@
+name: Build BazaarFlip Assistant JAR
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Locate Gradle project
+        id: locate
+        run: |
+          if [ -f "build.gradle" ]; then
+            echo "project_dir=." >> "$GITHUB_OUTPUT"
+          elif [ -f "bazaarflipper/build.gradle" ]; then
+            echo "project_dir=bazaarflipper" >> "$GITHUB_OUTPUT"
+          else
+            FOUND="$(find . -maxdepth 4 -name 'build.gradle' -print -quit)"
+            if [ -z "$FOUND" ]; then
+              echo "::error::No build.gradle found in repository."
+              ls -la
+              exit 1
+            fi
+            echo "project_dir=$(dirname "$FOUND")" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Java 25 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 'current'
+
+      - name: Build Fabric mod JAR
+        working-directory: ${{ steps.locate.outputs.project_dir }}
+        run: |
+          echo "Building project in: $(pwd)"
+          gradle build --no-daemon
+          echo "--- build/libs/ contents ---"
+          ls -la build/libs/
+          mkdir -p "$GITHUB_WORKSPACE/dist-jar"
+          find build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' -exec cp {} "$GITHUB_WORKSPACE/dist-jar/" \;
+          echo "--- dist-jar/ contents ---"
+          ls -la "$GITHUB_WORKSPACE/dist-jar/"
+
+      - name: Upload built JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bazaarflipper-jar
+          if-no-files-found: error
+          path: dist-jar/*.jar

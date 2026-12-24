@@ -1,0 +1,12 @@
+{
+  "key.category.bazaarflipper.general": "BazaarFlip Assistant",
+  "key.bazaarflipper.open_gui": "Open Flip Recommendations",
+  "screen.bazaarflipper.title": "BazaarFlip Assistant",
+  "screen.bazaarflipper.budget": "Budget (coins)",
+  "screen.bazaarflipper.tax": "Sell Tax (%)",
+  "screen.bazaarflipper.apply": "Apply",
+  "screen.bazaarflipper.refresh": "Refresh",
+  "screen.bazaarflipper.copy_id": "Copy ID",
+  "screen.bazaarflipper.close": "Close",
+  "screen.bazaarflipper.manual_notice": "Read-only assistant: all Bazaar orders remain strictly manual."
+}

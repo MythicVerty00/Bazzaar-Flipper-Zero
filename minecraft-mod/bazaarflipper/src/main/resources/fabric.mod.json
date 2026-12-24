@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "bazaarflipper",
+  "version": "${version}",
+  "name": "BazaarFlip Assistant",
+  "description": "Client-side Hypixel SkyBlock Bazaar flipping assistant for Minecraft 26.2+. Fetches official public Bazaar API data without an API key, ranks top 10 flips with liquidity penalties, saves price snapshots, and keeps all orders manual.",
+  "authors": [
+    "Community Developer"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.bazaarflipper.BazaarFlipperClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": ">=26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
