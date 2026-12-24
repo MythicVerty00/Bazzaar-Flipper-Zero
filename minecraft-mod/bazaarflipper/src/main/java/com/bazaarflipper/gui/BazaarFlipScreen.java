@@ -227,9 +227,9 @@ public class BazaarFlipScreen extends Screen {
         }).bounds(left + 410, 52, 114, 20).build());
     }
 
-    private void rebuildWidgets() {
-        this.clearWidgets();
-        this.init();
+    @Override
+    protected void rebuildWidgets() {
+        super.rebuildWidgets();
     }
 
     private int nextHudCount(int current) {
