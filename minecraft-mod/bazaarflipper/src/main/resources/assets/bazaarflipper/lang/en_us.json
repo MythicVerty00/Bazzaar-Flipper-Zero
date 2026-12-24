@@ -1,6 +1,7 @@
 {
   "key.category.bazaarflipper.general": "BazaarFlip Assistant",
   "key.bazaarflipper.open_gui": "Open Flip Recommendations",
+  "key.bazaarflipper.toggle_hud": "Toggle Bazaar HUD",
   "screen.bazaarflipper.title": "BazaarFlip Assistant",
   "screen.bazaarflipper.budget": "Budget (coins)",
   "screen.bazaarflipper.tax": "Sell Tax (%)",

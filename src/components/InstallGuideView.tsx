@@ -63,14 +63,24 @@ export function InstallGuideView({ onDownloadMod, downloading }: InstallGuideVie
             </thead>
             <tbody className="divide-y divide-[#1D2532] text-[#CBD5E1]">
               <tr>
-                <td className="px-4 py-2.5 font-medium text-[#E6EDF3]">Open Top 10 GUI</td>
+                <td className="px-4 py-2.5 font-medium text-[#E6EDF3]">Full GUI</td>
                 <td className="px-4 py-2.5 font-mono text-xs">B key or /bazaarflip</td>
-                <td className="px-4 py-2.5 text-[#94A3B8]">Opens read-only recommendation screen</td>
+                <td className="px-4 py-2.5 text-[#94A3B8]">Top 10 list, buy/sell order book, budget/tax, and all HUD settings</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-medium text-[#E6EDF3]">On-Screen HUD</td>
+                <td className="px-4 py-2.5 font-mono text-xs">GUI controls or /bazaarflip hud</td>
+                <td className="px-4 py-2.5 text-[#94A3B8]">Toggle ON/OFF, Top 1/3/5/10 items, corner position, prices, ROI</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-medium text-[#E6EDF3]">Chat View</td>
+                <td className="px-4 py-2.5 font-mono text-xs">/bazaarflip chat [1-10]</td>
+                <td className="px-4 py-2.5 text-[#94A3B8]">Prints current ranked flips directly in client chat</td>
               </tr>
               <tr>
                 <td className="px-4 py-2.5 font-medium text-[#E6EDF3]">Edit Settings</td>
                 <td className="px-4 py-2.5 font-mono text-xs">config/bazaarflipper/config.json</td>
-                <td className="px-4 py-2.5 text-[#94A3B8]">Budget, tax %, weights, liquidity penalty, exclusions</td>
+                <td className="px-4 py-2.5 text-[#94A3B8]">Budget, tax %, weights, liquidity penalty, HUD preferences</td>
               </tr>
               <tr>
                 <td className="px-4 py-2.5 font-medium text-[#E6EDF3]">Saved Snapshots</td>

@@ -2,34 +2,31 @@
 
 A modular, read-only, client-side Minecraft Fabric mod targeting **Minecraft 26.2 and above** (unobfuscated, Java 25) that ranks Hypixel SkyBlock Bazaar flips using the **official public Hypixel Bazaar API v2** — **no API key required**, **no automated ordering**, and **no invented fill times or trade counts**.
 
-## Features
+## Three Display Modes
 
-- Fetches all Bazaar products from `https://api.hypixel.net/v2/skyblock/bazaar` (public endpoint, zero API key needed).
-- Editable investment budget and configurable sales tax percentage (defaults to standard `1.25%`; supports Flipper Upgrade `1.125%`, `1.0%`, or custom rates).
-- Balanced scoring system (configurable in `config/bazaarflipper/config.json`):
-  - **40%** Net profit margin (winsorized net ROI % after taxes)
-  - **30%** Buy-side trading activity (`log1p(quick_status.sellMovingWeek)`)
-  - **30%** Sell-side trading activity (`log1p(quick_status.buyMovingWeek)`)
-- Smooth **liquidity penalty** when your investment budget represents a large fraction of the item's official 7-day-averaged daily coin flow or exceeds active book depth.
-- Periodic JSON snapshot persistence under `config/bazaarflipper/snapshots/` with automatic retention pruning.
-- In-game GUI (`B` key or `/bazaarflip`) built with the modern `GuiGraphicsExtractor` / `extractRenderState` pipeline and `MouseButtonEvent` input API.
-- Strictly manual order placement: never sends packets, chat commands, or clicks in Hypixel Bazaar menus.
-
-## Compatibility (26.2 and above)
-
-- **Minecraft**: `>=26.2` (unobfuscated official Mojang names — no Yarn remapping needed)
-- **Java**: **Java 25**
-- **Fabric Loader**: `0.19.3+`
-- **Fabric Loom**: `1.17-SNAPSHOT` (`net.fabricmc.fabric-loom` plugin, no remapping)
-- **Fabric API**: `0.152.2+26.2` (or matching build for newer 26.x releases)
-- **Gradle**: `9.5.1+`
+1. **Full GUI (`B` key or `/bazaarflip`)**
+   - Displays the complete Top 10 ranked flips list.
+   - Click any row to inspect its **current Buy Orders (`sell_summary`)** and **Sell Offers (`buy_summary`)**, active order counts, book depth, and 40/30/30 score breakdown.
+   - Configure **Budget**, **Sell Tax %**, and **all HUD display settings** right inside the GUI — no commands needed for normal use.
+2. **Customizable On-Screen HUD**
+   - Always visible while playing without opening the full GUI or typing a command.
+   - Toggle **ON / OFF**, choose **Top 1, 3, 5, or 10** items, move between corners (**Top-Left / Top-Right / Bottom-Left / Bottom-Right**), and toggle **Buy/Sell Prices** and **ROI %**.
+   - Automatically refreshes whenever new Bazaar data arrives.
+   - Optional unbound keybind **Toggle Bazaar HUD** in *Options → Controls → BazaarFlip Assistant*.
+3. **Command & Chat View (optional)**
+   - `/bazaarflip` — Open Full GUI
+   - `/bazaarflip chat` — Print top flips (uses your HUD item count) in chat
+   - `/bazaarflip chat <1..10>` — Print a specific number of ranked flips in chat
+   - `/bazaarflip hud` — Toggle on-screen HUD ON / OFF
+   - `/bazaarflip hud on|off` — Explicitly enable or disable HUD
+   - `/bazaarflip hud count <1..10>` — Set how many items the HUD displays
 
 ## Official Hypixel API Field Mapping
 
 | Official API Field | Actual Market Meaning | Used For |
 | --- | --- | --- |
-| `sell_summary[0].pricePerUnit` | Highest active **Buy Order** | Target buy order (`+ priceOffset`) |
-| `buy_summary[0].pricePerUnit` | Lowest active **Sell Offer** | Target sell offer (`- priceOffset`) |
+| `sell_summary[0..4]` | Top active **Buy Orders** | Order book display & target buy order (`+ priceOffset`) |
+| `buy_summary[0..4]` | Top active **Sell Offers** | Order book display & target sell offer (`- priceOffset`) |
 | `quick_status.sellPrice` | Weighted instant-sell price | Fallback buy-order reference |
 | `quick_status.buyPrice` | Weighted instant-buy price | Fallback sell-offer reference |
 | `quick_status.sellMovingWeek` | 7-day volume sold into Buy Orders | Buy-side activity score (30%) & daily liquidity |
@@ -37,18 +34,12 @@ A modular, read-only, client-side Minecraft Fabric mod targeting **Minecraft 26.
 | `quick_status.sellVolume` | Current active volume in Buy Orders | Book depth display & penalty check |
 | `quick_status.buyVolume` | Current active volume in Sell Offers | Book depth display & penalty check |
 
-## Building from Source
+## Compatibility (26.2 and above)
 
-```bash
-cd bazaarflipper
-gradle build
-```
-
-The compiled mod JAR is generated at:
-`build/libs/bazaarflipper-1.0.0.jar`
-
-Copy that JAR (alongside **Fabric API** for your 26.2+ version) into `.minecraft/mods/`.
-Because Minecraft 26.2+ is unobfuscated and `fabric.mod.json` declares `"minecraft": ">=26.2"`, the JAR loads directly on 26.2 and newer compatible 26.x releases as long as Mojang/Fabric do not introduce breaking API changes in future drops.
+- **Minecraft**: `>=26.2` (unobfuscated official Mojang names)
+- **Java**: **Java 25**
+- **Fabric Loader**: `0.19.3+`
+- **Fabric API**: matching `26.2+` build
 
 ## License
 

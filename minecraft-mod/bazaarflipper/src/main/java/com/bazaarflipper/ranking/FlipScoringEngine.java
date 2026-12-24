@@ -2,6 +2,7 @@ package com.bazaarflipper.ranking;
 
 import com.bazaarflipper.api.BazaarApiResponse;
 import com.bazaarflipper.api.BazaarApiResponse.BazaarProduct;
+import com.bazaarflipper.api.BazaarApiResponse.OrderLevel;
 import com.bazaarflipper.api.BazaarApiResponse.QuickStatus;
 import com.bazaarflipper.config.ModConfig;
 import com.bazaarflipper.util.NumberFormatUtil;
@@ -102,9 +103,14 @@ public class FlipScoringEngine {
             maxBuyLog = Math.max(maxBuyLog, buyActivityRaw);
             maxSellLog = Math.max(maxSellLog, sellActivityRaw);
 
+            List<OrderLevel> topBuyOrders = limitOrders(product.safeSellSummary(), 5);
+            List<OrderLevel> topSellOffers = limitOrders(product.safeBuySummary(), 5);
+
             drafts.add(new DraftEvaluation(
                     productId,
                     qs,
+                    topBuyOrders,
+                    topSellOffers,
                     targetBuyOrder,
                     targetSellOffer,
                     netSellProceeds,
@@ -182,6 +188,8 @@ public class FlipScoringEngine {
                     d.qs.sellVolume(),
                     d.qs.buyOrders(),
                     d.qs.sellOrders(),
+                    d.topBuyOrders,
+                    d.topSellOffers,
                     marginScore,
                     buyActivityScore,
                     sellActivityScore,
@@ -217,9 +225,18 @@ public class FlipScoringEngine {
         return qs.buyPrice();
     }
 
+    private List<OrderLevel> limitOrders(List<OrderLevel> orders, int max) {
+        if (orders == null || orders.isEmpty()) {
+            return List.of();
+        }
+        return List.copyOf(orders.subList(0, Math.min(max, orders.size())));
+    }
+
     private record DraftEvaluation(
             String productId,
             QuickStatus qs,
+            List<OrderLevel> topBuyOrders,
+            List<OrderLevel> topSellOffers,
             double targetBuyOrder,
             double targetSellOffer,
             double netSellProceeds,

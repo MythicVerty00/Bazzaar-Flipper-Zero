@@ -1,6 +1,6 @@
 import { Download } from 'lucide-react';
 
-export type ActiveView = 'flips' | 'snapshots' | 'source' | 'install';
+export type ActiveView = 'flips' | 'hud' | 'snapshots' | 'source' | 'install';
 
 interface TopBarProps {
   activeView: ActiveView;
@@ -11,6 +11,7 @@ interface TopBarProps {
 
 const NAV_ITEMS: { id: ActiveView; label: string }[] = [
   { id: 'flips', label: 'Top Flips' },
+  { id: 'hud', label: 'HUD Preview' },
   { id: 'snapshots', label: 'Snapshots' },
   { id: 'source', label: 'Mod Source' },
   { id: 'install', label: 'Install Guide' },

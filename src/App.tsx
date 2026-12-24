@@ -7,6 +7,7 @@ import { TopBar, type ActiveView } from './components/TopBar.tsx';
 import { FlipTable } from './components/FlipTable.tsx';
 import { FlipInspector } from './components/FlipInspector.tsx';
 import { SnapshotsView } from './components/SnapshotsView.tsx';
+import { HudPreviewView } from './components/HudPreviewView.tsx';
 import { ModExplorerView } from './components/ModExplorerView.tsx';
 import { InstallGuideView } from './components/InstallGuideView.tsx';
 
@@ -530,6 +531,15 @@ export default function App() {
             {/* Selected Flip Detail Inspector */}
             {selectedFlip && <FlipInspector flip={selectedFlip} config={config} />}
           </div>
+        )}
+
+        {activeView === 'hud' && (
+          <HudPreviewView
+            flips={topFlips}
+            lastUpdated={apiData?.lastUpdated ?? 0}
+            budget={config.investmentBudget}
+            taxPercent={config.sellTaxPercent}
+          />
         )}
 
         {activeView === 'snapshots' && (

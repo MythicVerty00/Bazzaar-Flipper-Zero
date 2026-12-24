@@ -67,6 +67,37 @@ public class ModConfig {
     /** Product IDs to exclude from recommendations. */
     public Set<String> excludedProductIds = new HashSet<>();
 
+    /** On-screen HUD overlay settings (editable directly inside the Full GUI or via command). */
+    public boolean hudEnabled = true;
+    public int hudItemCount = 5;
+    public HudAnchor hudAnchor = HudAnchor.TOP_LEFT;
+    public int hudOffsetX = 8;
+    public int hudOffsetY = 8;
+    public boolean hudShowPrices = true;
+    public boolean hudShowRoi = true;
+
+    public enum HudAnchor {
+        TOP_LEFT("Top-Left"),
+        TOP_RIGHT("Top-Right"),
+        BOTTOM_LEFT("Bottom-Left"),
+        BOTTOM_RIGHT("Bottom-Right");
+
+        private final String label;
+
+        HudAnchor(String label) {
+            this.label = label;
+        }
+
+        public String label() {
+            return label;
+        }
+
+        public HudAnchor next() {
+            HudAnchor[] values = values();
+            return values[(this.ordinal() + 1) % values.length];
+        }
+    }
+
     public static Path getConfigDir() {
         return FabricLoader.getInstance().getConfigDir().resolve("bazaarflipper");
     }
@@ -131,6 +162,18 @@ public class ModConfig {
         }
         if (excludedProductIds == null) {
             excludedProductIds = new HashSet<>();
+        }
+        if (hudItemCount < 1 || hudItemCount > 10) {
+            hudItemCount = 5;
+        }
+        if (hudAnchor == null) {
+            hudAnchor = HudAnchor.TOP_LEFT;
+        }
+        if (hudOffsetX < 0 || hudOffsetX > 400) {
+            hudOffsetX = 8;
+        }
+        if (hudOffsetY < 0 || hudOffsetY > 400) {
+            hudOffsetY = 8;
         }
     }
 }

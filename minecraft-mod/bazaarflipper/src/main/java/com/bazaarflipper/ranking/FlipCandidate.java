@@ -1,8 +1,13 @@
 package com.bazaarflipper.ranking;
 
+import com.bazaarflipper.api.BazaarApiResponse.OrderLevel;
+import java.util.List;
+
 /**
  * Immutable evaluation result for a single Bazaar product.
  * All volume and order fields map directly to official Hypixel Bazaar v2 quick_status fields.
+ * {@code topBuyOrders} comes from {@code sell_summary} (existing player Buy Orders).
+ * {@code topSellOffers} comes from {@code buy_summary} (existing player Sell Offers).
  * No trade counts or fill times are invented or estimated.
  */
 public record FlipCandidate(
@@ -22,6 +27,8 @@ public record FlipCandidate(
         long sellVolume,
         int buyOrders,
         int sellOrders,
+        List<OrderLevel> topBuyOrders,
+        List<OrderLevel> topSellOffers,
         double marginScore,
         double buyActivityScore,
         double sellActivityScore,
