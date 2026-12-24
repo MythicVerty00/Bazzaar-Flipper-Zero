@@ -92,3 +92,57 @@ export interface ModTreeResponse {
   rootName: string;
   files: ModFileEntry[];
 }
+
+export type OrderType = 'BUY_ORDER' | 'SELL_OFFER';
+export type OrderSource = 'MANUAL' | 'AUTHORIZED_API';
+export type CompetitionStatus = 'TOP_PRICE' | 'SAME_PRICE' | 'OUTBID' | 'UNDERCUT' | 'INACTIVE';
+
+export interface TrackedOrder {
+  id: string;
+  productId: string;
+  orderType: OrderType;
+  pricePerUnit: number;
+  originalQuantity: number;
+  remainingQuantity: number;
+  source: OrderSource;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface OrderEvaluation {
+  order: TrackedOrder;
+  displayName: string;
+  status: CompetitionStatus;
+  statusMessage: string;
+  bestCompetingPrice: number;
+  priceDifference: number;
+  betterQuantity: number;
+  samePriceQuantity: number;
+  samePriceOrders: number;
+  estimatedAheadQuantity: number;
+  estimatedFirstFillMinutes: number;
+  estimatedFullFillMinutes: number;
+  matchingPriceVisible: boolean;
+  buySummary: OrderLevel[];
+  sellSummary: OrderLevel[];
+  buyMovingWeek: number;
+  sellMovingWeek: number;
+  buyVolume: number;
+  sellVolume: number;
+  buyOrders: number;
+  sellOrders: number;
+}
+
+export interface HudSettings {
+  enabled: boolean;
+  itemCount: number;
+  relativeX: number;
+  relativeY: number;
+  scale: number;
+  bgOpacityPercent: number;
+  showBackground: boolean;
+  snapGuides: boolean;
+  showPrices: boolean;
+  showRoi: boolean;
+}
+

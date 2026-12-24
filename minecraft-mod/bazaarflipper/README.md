@@ -5,13 +5,14 @@ A modular, read-only, client-side Minecraft Fabric mod targeting **Minecraft 26.
 ## Three Display Modes
 
 1. **Full GUI (`B` key or `/bazaarflip`)**
-   - Displays the complete Top 10 ranked flips list.
-   - Click any row to inspect its **current Buy Orders (`sell_summary`)** and **Sell Offers (`buy_summary`)**, active order counts, book depth, and 40/30/30 score breakdown.
-   - Configure **Budget**, **Sell Tax %**, and **all HUD display settings** right inside the GUI — no commands needed for normal use.
-2. **Customizable On-Screen HUD**
+   - Two tabs: **Top Flips** (complete Top 10 ranked list + order-book inspector + 40/30/30 score breakdown) and **My Orders** (active manual Buy Orders & Sell Offers tracker).
+   - **My Orders Tracker** (`config/bazaarflipper/orders.json`): add, edit, or remove tracked personal orders manually; continuously compares against the shared public order book (`TOP PRICE`, `OUTBID`, `UNDERCUT`, `SAME PRICE`, `INACTIVE`), shows fill progress bars, summary counts, filters, sorting, and clearly labeled rough queue/wait-time estimates. Clicking an order opens its detailed order book highlighting matching price tiers.
+   - Configure **Budget**, **Sell Tax %**, **Edit HUD Position**, and all display settings directly inside the GUI — no commands needed for normal use.
+2. **Customizable On-Screen HUD & Free-Form Editor**
    - Always visible while playing without opening the full GUI or typing a command.
-   - Toggle **ON / OFF**, choose **Top 1, 3, 5, or 10** items, move between corners (**Top-Left / Top-Right / Bottom-Left / Bottom-Right**), and toggle **Buy/Sell Prices** and **ROI %**.
-   - Automatically refreshes whenever new Bazaar data arrives.
+   - Open **Edit HUD Position** from the Full GUI to drag the HUD anywhere on screen using relative coordinates (`0..1`), alignment center guides/snapping, boundary clamping, **Save / Cancel / Reset Position**.
+   - Adjust **HUD Scale (50%–200%)**, **Background Opacity (0%–100%, background only — text stays opaque)**, **Background Visibility**, **Top 1 / 3 / 5 / 10**, **Buy/Sell Prices**, and **ROI %**.
+   - Automatically refreshes from the shared cached Bazaar data and indicates stale data if the API fails.
    - Optional unbound keybind **Toggle Bazaar HUD** in *Options → Controls → BazaarFlip Assistant*.
 3. **Command & Chat View (optional)**
    - `/bazaarflip` — Open Full GUI

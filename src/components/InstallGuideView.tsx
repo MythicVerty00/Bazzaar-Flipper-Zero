@@ -65,12 +65,17 @@ export function InstallGuideView({ onDownloadMod, downloading }: InstallGuideVie
               <tr>
                 <td className="px-4 py-2.5 font-medium text-[#E6EDF3]">Full GUI</td>
                 <td className="px-4 py-2.5 font-mono text-xs">B key or /bazaarflip</td>
-                <td className="px-4 py-2.5 text-[#94A3B8]">Top 10 list, buy/sell order book, budget/tax, and all HUD settings</td>
+                <td className="px-4 py-2.5 text-[#94A3B8]">Top Flips, My Orders tab, order book, budget/tax, and Edit HUD Position</td>
               </tr>
               <tr>
-                <td className="px-4 py-2.5 font-medium text-[#E6EDF3]">On-Screen HUD</td>
-                <td className="px-4 py-2.5 font-mono text-xs">GUI controls or /bazaarflip hud</td>
-                <td className="px-4 py-2.5 text-[#94A3B8]">Toggle ON/OFF, Top 1/3/5/10 items, corner position, prices, ROI</td>
+                <td className="px-4 py-2.5 font-medium text-[#E6EDF3]">HUD Editor & Overlay</td>
+                <td className="px-4 py-2.5 font-mono text-xs">Edit HUD Position or /bazaarflip hud</td>
+                <td className="px-4 py-2.5 text-[#94A3B8]">Free-form drag positioning, guides, scale (50–200%), BG opacity (0–100%), Top 1/3/5/10</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-medium text-[#E6EDF3]">My Orders Storage</td>
+                <td className="px-4 py-2.5 font-mono text-xs">config/bazaarflipper/orders.json</td>
+                <td className="px-4 py-2.5 text-[#94A3B8]">Manually tracked Buy Orders & Sell Offers saved across sessions</td>
               </tr>
               <tr>
                 <td className="px-4 py-2.5 font-medium text-[#E6EDF3]">Chat View</td>
@@ -80,7 +85,7 @@ export function InstallGuideView({ onDownloadMod, downloading }: InstallGuideVie
               <tr>
                 <td className="px-4 py-2.5 font-medium text-[#E6EDF3]">Edit Settings</td>
                 <td className="px-4 py-2.5 font-mono text-xs">config/bazaarflipper/config.json</td>
-                <td className="px-4 py-2.5 text-[#94A3B8]">Budget, tax %, weights, liquidity penalty, HUD preferences</td>
+                <td className="px-4 py-2.5 text-[#94A3B8]">Budget, tax %, weights, liquidity penalty, HUD layout & appearance</td>
               </tr>
               <tr>
                 <td className="px-4 py-2.5 font-medium text-[#E6EDF3]">Saved Snapshots</td>

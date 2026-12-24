@@ -14,19 +14,22 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Persistent JSON configuration stored under config/bazaarflipper/config.json.
- * All defaults match standard Hypixel SkyBlock Bazaar mechanics.
+ * Supports free-form relative HUD coordinates (0.0..1.0), scale, background-only
+ * opacity, and full Bazaar ranking & snapshot preferences.
  */
 public class ModConfig {
     private static final Logger LOGGER = LoggerFactory.getLogger("bazaarflipper");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
+    public static final double DEFAULT_HUD_RELATIVE_X = 0.015;
+    public static final double DEFAULT_HUD_RELATIVE_Y = 0.025;
+    public static final float DEFAULT_HUD_SCALE = 1.0f;
+    public static final int DEFAULT_HUD_BG_OPACITY = 72;
+
     /** Player investment budget in SkyBlock coins. */
     public double investmentBudget = 10_000_000.0;
 
-    /**
-     * Bazaar sales tax percentage deducted when a Sell Offer fills.
-     * Standard is 1.25% (1.125% with Flipper Upgrade I, 1.0% with Upgrade II).
-     */
+    /** Bazaar sales tax percentage deducted when a Sell Offer fills (1.25% standard). */
     public double sellTaxPercent = 1.25;
 
     /** Optional buy-side fee percentage (0.0 by default in Hypixel SkyBlock). */
@@ -52,10 +55,7 @@ public class ModConfig {
     public double weightBuyActivity = 0.30;
     public double weightSellActivity = 0.30;
 
-    /**
-     * Threshold ratio (investment / estimatedDailyCoinLiquidity) above which the
-     * liquidity penalty begins reducing a product's final score.
-     */
+    /** Threshold ratio (investment / daily coin liquidity) where penalty starts. */
     public double liquidityPenaltyThresholdRatio = 0.05;
 
     /** Multiplier controlling how aggressively illiquid items are penalized. */
@@ -67,7 +67,7 @@ public class ModConfig {
     /** Product IDs to exclude from recommendations. */
     public Set<String> excludedProductIds = new HashSet<>();
 
-    /** On-screen HUD overlay settings (editable directly inside the Full GUI or via command). */
+    /** On-screen HUD display & appearance settings. */
     public boolean hudEnabled = true;
     public int hudItemCount = 5;
     public HudAnchor hudAnchor = HudAnchor.TOP_LEFT;
@@ -75,6 +75,18 @@ public class ModConfig {
     public int hudOffsetY = 8;
     public boolean hudShowPrices = true;
     public boolean hudShowRoi = true;
+
+    /** Free-form relative HUD coordinates (0.0 = left/top edge, 1.0 = right/bottom edge). */
+    public double hudRelativeX = DEFAULT_HUD_RELATIVE_X;
+    public double hudRelativeY = DEFAULT_HUD_RELATIVE_Y;
+    public float hudScale = DEFAULT_HUD_SCALE;
+    /** Background-only opacity percentage (0..100). Never dims text. */
+    public int hudBgOpacityPercent = DEFAULT_HUD_BG_OPACITY;
+    public boolean hudShowBackground = true;
+    public boolean hudSnapGuides = true;
+
+    /** Flag indicating whether relative coordinates have been explicitly initialized. */
+    public boolean hudUseRelativePosition = true;
 
     public enum HudAnchor {
         TOP_LEFT("Top-Left"),
@@ -135,6 +147,29 @@ public class ModConfig {
         }
     }
 
+    public void applyHudAnchorPreset(HudAnchor anchor) {
+        this.hudAnchor = anchor;
+        this.hudUseRelativePosition = true;
+        switch (anchor) {
+            case TOP_LEFT -> {
+                this.hudRelativeX = 0.015;
+                this.hudRelativeY = 0.025;
+            }
+            case TOP_RIGHT -> {
+                this.hudRelativeX = 0.985;
+                this.hudRelativeY = 0.025;
+            }
+            case BOTTOM_LEFT -> {
+                this.hudRelativeX = 0.015;
+                this.hudRelativeY = 0.96;
+            }
+            case BOTTOM_RIGHT -> {
+                this.hudRelativeX = 0.985;
+                this.hudRelativeY = 0.96;
+            }
+        }
+    }
+
     public void sanitize() {
         if (!Double.isFinite(investmentBudget) || investmentBudget < 1_000.0) {
             investmentBudget = 1_000.0;
@@ -174,6 +209,21 @@ public class ModConfig {
         }
         if (hudOffsetY < 0 || hudOffsetY > 400) {
             hudOffsetY = 8;
+        }
+        if (!Double.isFinite(hudRelativeX)) {
+            hudRelativeX = DEFAULT_HUD_RELATIVE_X;
+        }
+        if (!Double.isFinite(hudRelativeY)) {
+            hudRelativeY = DEFAULT_HUD_RELATIVE_Y;
+        }
+        hudRelativeX = Math.max(0.0, Math.min(1.0, hudRelativeX));
+        hudRelativeY = Math.max(0.0, Math.min(1.0, hudRelativeY));
+        if (!Float.isFinite(hudScale)) {
+            hudScale = DEFAULT_HUD_SCALE;
+        }
+        hudScale = Math.max(0.5f, Math.min(2.0f, hudScale));
+        if (hudBgOpacityPercent < 0 || hudBgOpacityPercent > 100) {
+            hudBgOpacityPercent = DEFAULT_HUD_BG_OPACITY;
         }
     }
 }

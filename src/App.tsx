@@ -8,6 +8,7 @@ import { FlipTable } from './components/FlipTable.tsx';
 import { FlipInspector } from './components/FlipInspector.tsx';
 import { SnapshotsView } from './components/SnapshotsView.tsx';
 import { HudPreviewView } from './components/HudPreviewView.tsx';
+import { MyOrdersView } from './components/MyOrdersView.tsx';
 import { ModExplorerView } from './components/ModExplorerView.tsx';
 import { InstallGuideView } from './components/InstallGuideView.tsx';
 
@@ -163,6 +164,13 @@ export default function App() {
     }
     return topFlips[0];
   }, [topFlips, selectedProductId]);
+
+  const isDataStale = useMemo(() => {
+    if (error && apiData) return true;
+    if (!apiData?.lastUpdated) return false;
+    const staleAfterMs = Math.max(120, config.refreshIntervalSeconds * 3) * 1000;
+    return Date.now() - apiData.lastUpdated > staleAfterMs;
+  }, [apiData, error, config.refreshIntervalSeconds]);
 
   function handleBudgetCommit(raw: string) {
     setBudgetDraft(raw);
@@ -533,12 +541,23 @@ export default function App() {
           </div>
         )}
 
+        {activeView === 'orders' && (
+          <MyOrdersView
+            apiData={apiData}
+            refreshing={refreshing}
+            isStale={isDataStale}
+            error={error}
+            onRefresh={() => fetchBazaar(true, true)}
+          />
+        )}
+
         {activeView === 'hud' && (
           <HudPreviewView
             flips={topFlips}
             lastUpdated={apiData?.lastUpdated ?? 0}
             budget={config.investmentBudget}
             taxPercent={config.sellTaxPercent}
+            isStale={isDataStale}
           />
         )}
 
