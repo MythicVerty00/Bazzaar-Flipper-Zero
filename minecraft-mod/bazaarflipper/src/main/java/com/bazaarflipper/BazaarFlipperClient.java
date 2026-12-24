@@ -39,7 +39,7 @@ public class BazaarFlipperClient implements ClientModInitializer {
 
         openGuiKeyMapping = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.bazaarflipper.open_gui",
-                InputConstants.Type.KEYBOARD,
+                InputConstants.Type.KEYSYM,
                 InputConstants.KEY_B,
                 KEY_CATEGORY
         ));
@@ -74,7 +74,7 @@ public class BazaarFlipperClient implements ClientModInitializer {
 
     private static void openScreen(Minecraft client) {
         if (client != null && bazaarService != null) {
-            client.setScreen(new BazaarFlipScreen(bazaarService, client.screen));
+            client.gui.setScreen(new BazaarFlipScreen(bazaarService, client.gui.screen()));
         }
     }
 }
